@@ -1,5 +1,5 @@
 import { ButtonGroup, Divider, Stack } from "@mui/material";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 
 import { sortDatesASC } from "./helpers";
 

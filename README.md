@@ -1,5 +1,18 @@
 # Project Overview: NotesKeeper
 
+## Development
+
+Use Node.js 24 LTS (`nvm use`) and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Run `npm run lint`, `npm run knip`, and `npm run build` to validate changes. Knip checks unused files, dependencies, and exports. The build checks both the application and Vite configuration types.
+
+TypeScript stays on 6.0 and ESLint on 9 until the TypeScript ESLint, React, and import plugins support their newer major versions.
+
 ## Introduction
 
 The primary objective of this project is to develop an application dedicated to organizing and storing personal notes efficiently. This application will leverage modern technologies to provide users with a seamless and intuitive note-taking experience.

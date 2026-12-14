@@ -2,7 +2,7 @@ import Dexie, { Table } from "dexie";
 
 import { Note } from "./types";
 
-export class NotesStore extends Dexie {
+class NotesStore extends Dexie {
   notes!: Table<Note>;
 
   constructor() {

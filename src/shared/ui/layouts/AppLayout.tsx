@@ -1,4 +1,4 @@
-import { Container } from "@mui/system";
+import { Container } from "@mui/material";
 
 import styles from "./AppLayout.module.scss";
 import { AppLayoutProps } from "./types";

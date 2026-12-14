@@ -1,4 +1,4 @@
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter } from "react-router";
 
 import { Navigation } from "./Navigation";
 
@@ -9,5 +9,3 @@ export const App = () => {
     </BrowserRouter>
   );
 };
-
-export default App;

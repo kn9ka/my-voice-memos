@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router";
 
 import { MainRoute } from "@/pages/MainRoute";
 import { Page } from "@/pages/pages";
