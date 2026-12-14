@@ -1,8 +1,6 @@
 import { ButtonGroup, Divider, Stack } from "@mui/material";
 import { useSearchParams } from "react-router";
 
-import { sortDatesASC } from "./helpers";
-
 import { useNotes } from "@/entities/notes";
 import { DeleteButton, EditButton } from "@/shared/components/Buttons";
 import { Note } from "@/shared/components/Note";
@@ -17,7 +15,7 @@ export const NotesList = () => {
   const [, setSearchParams] = useSearchParams();
   const { notes, remove } = useNotes();
   const sortedNotes = [...(notes || [])].sort((a, b) =>
-    sortDatesASC(a.createdTime, b.createdTime)
+    Date.parse(b.createdTime) - Date.parse(a.createdTime)
   );
 
   const handleEdit = (id: string) => {

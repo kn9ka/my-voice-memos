@@ -2,16 +2,39 @@
 
 ## Development
 
-Use Node.js 24 LTS (`nvm use`) and npm.
+Use Node.js 24.22+ LTS (`nvm use`) or Node.js 26.12+ and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Run `npm run lint`, `npm run knip`, and `npm run build` to validate changes. Knip checks unused files, dependencies, and exports. The build checks both the application and Vite configuration types.
+`npm run dev` starts Vite with the local Cloudflare Workers runtime. Run `npm run lint`, `npm run knip`, and `npm run build` to validate changes. Knip checks unused files, dependencies, and exports. The build checks the application, Vite, and Cloudflare configuration types and writes Cloudflare Build Output to `.cloudflare/output/v1/`.
 
 TypeScript stays on 6.0 and ESLint on 9 until the TypeScript ESLint, React, and import plugins support their newer major versions.
+
+## Cloudflare Workers
+
+The app uses [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) with SPA fallback configured in `cloudflare.config.ts`. The Cloudflare Vite plugin builds the client assets; no Worker entrypoint or server bindings are needed.
+
+Production: [voice-memos.knyaka.dev](https://voice-memos.knyaka.dev/). The custom domain is configured in `cloudflare.config.ts` and applied on deployment.
+
+```sh
+npm run build
+npm run preview
+```
+
+`npm run preview` serves the production build in the local Workers runtime. Check the complete deployment without uploading anything:
+
+```sh
+npm run deploy:check
+```
+
+To publish, authenticate with `npx cf auth login`, then run `npm run deploy`. Both deploy commands build and type-check the app before using `cf deploy --prebuilt`.
+
+Notes remain in the browser's IndexedDB. Moving to a different origin, including a new `workers.dev` hostname, does not transfer existing notes. Speech recognition depends on browser support and microphone permission.
+
+Production hosting uses Workers Static Assets directly; Docker and nginx are not required. Note IDs use the browser's `crypto.randomUUID()`, so use HTTPS in production or localhost during development.
 
 ## Introduction
 

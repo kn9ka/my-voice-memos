@@ -1,7 +1,6 @@
 import { ButtonGroup, TextField, TextFieldProps } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { v4 as uuidv4 } from "uuid";
 
 import { useKeyboardShortcuts } from "./hooks";
 import styles from "./RecordArea.module.scss";
@@ -84,7 +83,7 @@ export const RecordArea = () => {
     }
 
     add({
-      id: uuidv4(),
+      id: crypto.randomUUID(),
       createdTime: new Date().toISOString(),
       text,
     })

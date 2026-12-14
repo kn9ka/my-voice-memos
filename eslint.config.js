@@ -9,7 +9,7 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import globals from "globals";
 
 export default [
-  { ignores: ["dist/**"] },
+  { ignores: ["dist/**", ".cloudflare/**"] },
   {
     files: ["**/*.{js,ts,tsx}"],
     languageOptions: { globals: { ...globals.browser, ...globals.node } },

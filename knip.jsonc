@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema-jsonc.json",
+  "entry": ["cloudflare.config.ts"],
+  "ignoreIssues": {
+    // The cf CLI loads this configuration's default export at runtime.
+    "cloudflare.config.ts": ["exports"]
+  }
+}
