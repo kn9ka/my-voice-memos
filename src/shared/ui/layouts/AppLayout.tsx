@@ -1,7 +1,8 @@
 import { Container } from "@mui/material";
 
-import styles from "./AppLayout.module.scss";
 import { AppLayoutProps } from "./types";
+
+import styles from "./AppLayout.module.scss";
 
 export const AppLayout: React.FC<AppLayoutProps> = ({ header, children }) => {
   return (

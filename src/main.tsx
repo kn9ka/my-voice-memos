@@ -7,7 +7,7 @@ import { mainTheme } from "@/config/theme";
 
 const theme = createTheme(mainTheme);
 
-// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+// oxlint-disable-next-line typescript/no-non-null-assertion
 const root = document.getElementById("root")!;
 
 ReactDOM.createRoot(root).render(

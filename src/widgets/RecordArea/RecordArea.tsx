@@ -2,14 +2,15 @@ import { ButtonGroup, TextField, TextFieldProps } from "@mui/material";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 
-import { useKeyboardShortcuts } from "./hooks";
-import styles from "./RecordArea.module.scss";
-
 import { useNotes } from "@/entities/notes";
 import { Note } from "@/entities/notes/types";
 import { notifyError } from "@/entities/notification";
 import { RecordButton, CancelButton, SaveButton } from "@/shared/components";
 import { useSpeechRecognition } from "@/shared/libs/speechRecognition";
+
+import { useKeyboardShortcuts } from "./hooks";
+
+import styles from "./RecordArea.module.scss";
 
 export const RecordArea = () => {
   const [searchParams, setSearchParams] = useSearchParams();

@@ -1,7 +1,8 @@
 import { Typography, Box } from "@mui/material";
 
-import styles from "./Note.module.scss";
 import { NoteProps } from "./types";
+
+import styles from "./Note.module.scss";
 
 export const Note = ({ text, actions }: NoteProps) => {
   return (

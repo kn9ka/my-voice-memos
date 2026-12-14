@@ -14,8 +14,8 @@ import { Note } from "@/shared/components/Note";
 export const NotesList = () => {
   const [, setSearchParams] = useSearchParams();
   const { notes, remove } = useNotes();
-  const sortedNotes = [...(notes || [])].sort((a, b) =>
-    Date.parse(b.createdTime) - Date.parse(a.createdTime)
+  const sortedNotes = [...(notes || [])].sort(
+    (a, b) => Date.parse(b.createdTime) - Date.parse(a.createdTime)
   );
 
   const handleEdit = (id: string) => {

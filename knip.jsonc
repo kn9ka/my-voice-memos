@@ -3,6 +3,6 @@
   "entry": ["cloudflare.config.ts"],
   "ignoreIssues": {
     // The cf CLI loads this configuration's default export at runtime.
-    "cloudflare.config.ts": ["exports"]
-  }
+    "cloudflare.config.ts": ["exports"],
+  },
 }

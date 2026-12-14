@@ -9,9 +9,13 @@ npm ci
 npm run dev
 ```
 
-`npm run dev` starts Vite with the local Cloudflare Workers runtime. Run `npm run lint`, `npm run knip`, and `npm run build` to validate changes. Knip checks unused files, dependencies, and exports. The build checks the application, Vite, and Cloudflare configuration types and writes Cloudflare Build Output to `.cloudflare/output/v1/`.
+`npm run dev` starts Vite with the local Cloudflare Workers runtime. Run `npm run lint`, `npm run format:check`, `npm run knip`, and `npm run build` to validate changes. Knip checks unused files, dependencies, and exports. The build checks the application, Vite, and Cloudflare configuration types and writes Cloudflare Build Output to `.cloudflare/output/v1/`.
 
-TypeScript stays on 6.0 and ESLint on 9 until the TypeScript ESLint, React, and import plugins support their newer major versions.
+Linting uses [Oxlint](https://oxc.rs/docs/guide/usage/linter) with native React, hooks, Fast Refresh, import, and TypeScript rules. Type-aware rules use `oxlint-tsgolint`; the build still runs TypeScript separately. `npm run lint:fix` applies safe lint fixes.
+
+[Oxfmt](https://oxc.rs/docs/guide/usage/formatter) handles formatting and import sorting. Use `npm run format` to format the project or `npm run format:check` to check it without writing files.
+
+The ESLint migration preserves supported lint rules and moves formatting and import ordering to Oxfmt. Naming conventions, class member ordering, and JSX prop ordering are no longer enforced because native Oxlint/Oxfmt do not implement those checks. Strict TypeScript checking covers duplicate arguments, octal syntax, and invalid `this` usage; `typescript/no-deprecated` replaces `react/no-deprecated`.
 
 ## Cloudflare Workers
 
